@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<form id="mailForm" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="f80ab8e6-d67f-4f78-bd88-18ca0303a95d">
+  <input type="hidden" name="email" id="to">
+  <input type="hidden" name="subject" value="来自API的消息">
+  <input type="hidden" name="message" id="msg">
+</form>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  document.getElementById("to").value = params.get("to") || "admin@kampfei.dpdns.org";
+  document.getElementById("msg").value = params.get("msg") || "测试内容";
+  document.getElementById("mailForm").submit();
+</script>
